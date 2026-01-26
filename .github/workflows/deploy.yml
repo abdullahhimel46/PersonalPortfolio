@@ -1,0 +1,41 @@
+name: Build and Deploy Java
+
+on:
+  push:
+    branches: [ "main" ]   # main branch এ push হলেই run হবে
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up JDK
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'          # চাইলে 11/21 দিতে পারো
+          distribution: 'temurin'
+
+      - name: Build with Maven
+        run: ./gradlew build               # Maven হলে run: mvn package 
+
+      - name: Generate site (Javadoc)
+        run: mvn javadoc:javadoc      # Static docs বানাবে
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v2
+        with:
+          path: target/site           # Pages এ deploy হবে এই folder
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v2
