@@ -27,8 +27,8 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: |
-                  src/main/resources/templates
-                  src/main/resources/static                      # চাইলে অন্য folder দিতে পারো
+            src/main/resources/templates
+            src/main/resources/static                     # চাইলে অন্য folder দিতে পারো
 
   deploy:
     runs-on: ubuntu-latest
