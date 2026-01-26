@@ -18,16 +18,16 @@ jobs:
           java-version: '17'          # চাইলে 11/21 দিতে পারো
           distribution: 'temurin'
 
-      - name: Build with Maven
-        run: ./gradlew build               # Maven হলে run: mvn package 
+      - name: Build with Gradle
+        run: ./gradlew build           # Gradle build
 
       - name: Generate site (Javadoc)
-        run: mvn javadoc:javadoc      # Static docs বানাবে
+        run: ./gradlew javadoc         # Gradle দিয়ে Javadoc বানাবে
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v2
         with:
-          path: target/site           # Pages এ deploy হবে এই folder
+          path: build/docs/javadoc     # Gradle Javadoc default folder
 
   deploy:
     runs-on: ubuntu-latest
