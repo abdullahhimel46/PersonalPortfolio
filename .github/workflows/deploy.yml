@@ -1,4 +1,4 @@
-name: Build and Deploy Java
+name: Build and Deploy Java (Maven)
 
 on:
   push:
@@ -18,16 +18,16 @@ jobs:
           java-version: '17'        # চাইলে 11/21 দিতে পারো
           distribution: 'temurin'
 
-      - name: Build with Gradle
-        run: ./gradlew build         # Gradle build
+      - name: Build with Maven
+        run: mvn -B package --file pom.xml   # Maven build
 
-      - name: Generate site (Javadoc)
-        run: ./gradlew javadoc       # Gradle দিয়ে Javadoc বানাবে
+      - name: Generate Javadoc
+        run: mvn javadoc:javadoc             # Javadoc বানাবে
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3   # ✅ latest version
         with:
-          path: build/docs/javadoc   # Gradle Javadoc default folder
+          path: target/site                   # Maven Javadoc default folder
 
   deploy:
     runs-on: ubuntu-latest
