@@ -2,7 +2,7 @@ name: Build and Deploy Java (Maven)
 
 on:
   push:
-    branches: [ "main" ]   # main branch এ push হলেই run হবে
+    branches: [ "main" ]
 
 jobs:
   build:
@@ -10,24 +10,27 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4   # ✅ latest version
+        uses: actions/checkout@v4
 
       - name: Set up JDK
-        uses: actions/setup-java@v4 # ✅ latest version
+        uses: actions/setup-java@v4
         with:
-          java-version: '17'        # চাইলে 11/21 দিতে পারো
+          java-version: '17'
           distribution: 'temurin'
 
       - name: Build with Maven
-        run: mvn -B package --file pom.xml   # Maven build
+        run: mvn -B package --file pom.xml
 
       - name: Generate Javadoc
-        run: mvn javadoc:javadoc             # Javadoc বানাবে
+        run: mvn javadoc:javadoc
+
+      - name: Check Javadoc folder
+        run: ls -R target || echo "⚠️ target folder missing!"
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3   # ✅ latest version
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: target/site                   # Maven Javadoc default folder
+          path: target/site
 
   deploy:
     runs-on: ubuntu-latest
@@ -38,4 +41,4 @@ jobs:
 
     steps:
       - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v4   # ✅ latest version
+        uses: actions/deploy-pages@v4
