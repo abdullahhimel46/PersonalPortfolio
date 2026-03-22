@@ -31,11 +31,12 @@
    ```bash
    cd your-portfolio-repo
 
-📁 Folder Structure
-/index.html – Main portfolio page
-/assets/ – Images, icons, and other static resources (if present)
-/css/ – Custom stylesheets (if present)
-✏️ Customization
-Update the content in index.html to reflect your own skills, projects, and contact information.
-Modify styles in the CSS files or adjust Bootstrap classes as needed.
+## 📁 Folder Structure
+- `/index.html` – Main portfolio page  
+- `/assets/` – Images, icons, and other static resources (if present)  
+- `/css/` – Custom stylesheets (if present)  
+
+## ✏️ Customization
+- Update the content in `index.html` to reflect your own skills, projects, and contact information.
+- Modify styles in the CSS files or adjust Bootstrap classes as needed.
    
